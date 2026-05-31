@@ -339,7 +339,7 @@ class WorkerAPI:
             thread.start()
 
         return jsonable_encoder(
-            {"id": job.id, "status": "COMPLETED", "output": job_output["output"]}
+            {"id": job.id, "status": "COMPLETED", "output": job_output.get("output")}
         )
 
     # ---------------------------------- stream ---------------------------------- #
@@ -416,5 +416,5 @@ class WorkerAPI:
             thread.start()
 
         return jsonable_encoder(
-            {"id": job_id, "status": "COMPLETED", "output": job_output["output"]}
+            {"id": job.id, "status": "COMPLETED", "output": job_output.get("output")}
         )
